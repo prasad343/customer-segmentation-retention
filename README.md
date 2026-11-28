@@ -199,5 +199,3 @@ After uploading to GitHub, enable **Settings > Pages > Deploy from a branch > ma
 ## Dataset attribution
 Synthetic data from this repository's own code; no third-party data. CC0 1.0 (data), MIT (code).
 
-## AI-assisted development disclosure
-Built with the help of an AI assistant (Claude by Anthropic), which generated code, workbooks, Power BI project files and documentation. Results were tested as described in [`documentation/TEST_REPORT.md`](documentation/TEST_REPORT.md), which also lists what could not be verified. The author is responsible for reviewing and understanding the work.
