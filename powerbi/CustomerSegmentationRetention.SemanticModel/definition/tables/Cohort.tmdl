@@ -1,0 +1,63 @@
+/// Cohort x months-since-first-order matrix from sql/05_advanced_analysis.sql (cohort_retention_matrix). Only observable cells exist.
+table Cohort
+	lineageTag: c1b23bb3-b0b1-5a0d-9b8e-e0119cd99d56
+
+	/// Share of the cohort ordering N months after the first order (weighted by cohort size when several cohorts are shown).
+	measure 'Retention %' = DIVIDE(SUM(Cohort[active_customers]), SUM(Cohort[cohort_size]))
+		formatString: 0.00%
+		displayFolder: Cohorts
+		lineageTag: 2695f835-00de-56c0-aeda-4048999e60fd
+
+	column cohort
+		dataType: string
+		lineageTag: 4608fb2e-f473-5787-a74c-9a030614ea31
+		summarizeBy: none
+		sourceColumn: cohort
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_index
+		dataType: int64
+		formatString: 0
+		lineageTag: c37642dd-f9e1-5021-ac7b-dc6e66e86c8c
+		summarizeBy: none
+		sourceColumn: month_index
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_customers
+		dataType: int64
+		formatString: #,0
+		lineageTag: 297f4651-6e41-5f02-a293-7ce9a31a2932
+		summarizeBy: none
+		sourceColumn: active_customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column cohort_size
+		dataType: int64
+		formatString: #,0
+		lineageTag: 972c7c6a-a7b5-535b-bb1f-f4d891f251ab
+		summarizeBy: none
+		sourceColumn: cohort_size
+
+		annotation SummarizationSetBy = Automatic
+
+	column retention_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 062b703d-4244-56e2-9548-8c15bc754c6c
+		summarizeBy: none
+		sourceColumn: retention_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Cohort = m
+		mode: import
+		source =
+				let
+				    Source = Src_Cohort,
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

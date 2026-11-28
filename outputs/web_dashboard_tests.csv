@@ -1,0 +1,10 @@
+check,status,detail
+tab renders: Overview,PASS,
+tab renders: Segments & RFM,PASS,
+tab renders: Retention & Cohorts,PASS,
+tab renders: Customer value,PASS,
+tab renders: Findings,PASS,
+unfiltered KPIs equal pandas/SQL,PASS,"{'Active customers': '650', 'Orders': '4,623', 'Revenue': '$697,116', 'Avg order value': '$150.79', 'Repeat purchase rate': '77.38%', 'Yearly retention 2024 to 2025': '71.89%'}"
+Region=West + Segment=Champions KPIs equal pandas,PASS,"{'Active customers': '73', 'Orders': '789', 'Revenue': '$125,372', 'Avg order value': '$158.90', 'Repeat purchase rate': '100.00%', 'Yearly retention 2024 to 2025': '100.00%'} expected {'act': 73, 'orders': 789, 'rev': np.float64(125372.2), 'aov': np.float64(158.9001267427123), 'rep': np.float64(100.0), 'ret': 100.0}"
+retention curve equals SQL weighted retention,PASS,"web [100, 35.23, 36.62, 32.92, 29.58, 32.46, 24.63, 27.27] vs SQL [100.0, 35.23, 36.62, 32.92, 29.58, 32.46, 24.63, 27.27]"
+no JavaScript console errors,PASS,

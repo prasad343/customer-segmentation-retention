@@ -1,0 +1,6 @@
+segment,customers,historical_value_per_customer,aov,annual_orders,backtest_customers,survival_probability,est_3yr_future_clv
+Champions,273,1839.75,158.64,8.75,101,0.95,3764.58
+Occasional,75,1316.01,154.7,5.72,33,0.636,1150.2
+Loyal,62,407.25,116.9,3.2,118,0.941,995.58
+At risk,93,616.36,125.71,3.38,13,0.154,77.06
+One-time,147,92.46,92.46,0.84,137,0.431,53.91

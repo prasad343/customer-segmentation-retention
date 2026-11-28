@@ -1,0 +1,10 @@
+table,rows,status,detail
+kpi_summary,1,PASS,7 columns compared
+segment_summary,5,PASS,8 columns compared
+clv_estimate_by_segment,5,PASS,8 columns compared
+customer_rfm,650,PASS,12 columns compared
+cohort_retention_matrix,294,PASS,5 columns compared
+average_retention_by_month_index,8,PASS,4 columns compared
+monthly_engagement_trend,24,PASS,7 columns compared
+loyalty_by_order_count,4,PASS,5 columns compared
+yearly_retention_2024_to_2025,1,PASS,3 columns compared

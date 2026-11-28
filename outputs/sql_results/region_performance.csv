@@ -1,0 +1,5 @@
+region,customers,orders,revenue,revenue_per_customer
+East,175,1256,187026.30,1068.72
+Central,159,1203,182287.53,1146.46
+West,168,1178,177557.60,1056.89
+South,148,986,150244.49,1015.17

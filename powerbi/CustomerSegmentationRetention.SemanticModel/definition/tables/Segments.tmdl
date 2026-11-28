@@ -1,0 +1,84 @@
+/// One row per segment with the backtested survival probability and estimated 3-year forward CLV (from sql/05_advanced_analysis.sql).
+table Segments
+	lineageTag: e6e9016f-729a-5d6c-b7f0-fd6a9edd20a6
+
+	column segment
+		dataType: string
+		lineageTag: 30052fbd-5112-532c-bf0f-48a51c1438bd
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column customers
+		dataType: int64
+		isHidden
+		lineageTag: c4268fdb-9976-5f0b-bcbc-96ae3512a329
+		summarizeBy: none
+		sourceColumn: customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column historical_value_per_customer
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 65fd9710-46ba-550a-96ba-ed58d09cee81
+		summarizeBy: none
+		sourceColumn: historical_value_per_customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column aov
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: d9771279-1fbe-5d28-ab48-e84495876be1
+		summarizeBy: none
+		sourceColumn: aov
+
+		annotation SummarizationSetBy = Automatic
+
+	column annual_orders
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3031c6b6-abce-57ea-bf57-2401fc181406
+		summarizeBy: none
+		sourceColumn: annual_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column backtest_customers
+		dataType: int64
+		formatString: #,0
+		lineageTag: b7d2c6bd-0e1b-5e63-b2f3-becb670eb914
+		summarizeBy: none
+		sourceColumn: backtest_customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column survival_probability
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 5e29c7dc-7539-51cf-8b73-1c026becbcac
+		summarizeBy: none
+		sourceColumn: survival_probability
+
+		annotation SummarizationSetBy = Automatic
+
+	column est_3yr_future_clv
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: a81e220f-d03e-5f5b-a22e-2b9160f8d066
+		summarizeBy: none
+		sourceColumn: est_3yr_future_clv
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Segments = m
+		mode: import
+		source =
+				let
+				    Source = Src_Segments,
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

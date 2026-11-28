@@ -1,0 +1,9 @@
+step,rows_affected
+raw rows loaded,4663
+region text standardised,70
+dates converted from DD-Mon-YYYY,90
+order value text converted,80
+missing month rebuilt,62
+missing region filled from customer's other orders,52
+exact duplicate rows removed,40
+clean rows written,4623

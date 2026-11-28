@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "c_ret",
+  "position": {
+    "x": 20,
+    "y": 64,
+    "z": 200,
+    "height": 50,
+    "width": 240,
+    "tabOrder": 200
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Orders"
+                    }
+                  },
+                  "Property": "Yearly Retention 2024 to 2025"
+                }
+              },
+              "queryRef": "Orders.Yearly Retention 2024 to 2025",
+              "nativeQueryRef": "Yearly Retention 2024 to 2025"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

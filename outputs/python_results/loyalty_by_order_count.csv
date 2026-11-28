@@ -1,0 +1,5 @@
+loyalty_band,customers,revenue,avg_revenue_per_customer,active_last_90d_pct
+1 order,147,13591.79,92.46,0.0
+2-3 orders,80,23883.96,298.55,36.25
+4-6 orders,152,93125.37,612.67,53.95
+7+ orders,271,566514.8,2090.46,82.66

@@ -1,0 +1,10 @@
+check,status,detail
+relationship columns exist,PASS,4 relationships
+sortByColumn targets exist,PASS,1 sort columns
+DAX references resolve to measures/columns,PASS,23 measures checked
+visual field bindings exist in model,PASS,43 visuals
+visual names unique per page,PASS,[]
+pages.json lists every page folder,PASS,5 pages
+embedded data Src_Orders equals CSV,PASS,4623 rows x 5 columns
+embedded data Src_Customers equals CSV,PASS,650 rows x 12 columns
+embedded data Src_Cohort equals CSV,PASS,294 rows x 5 columns

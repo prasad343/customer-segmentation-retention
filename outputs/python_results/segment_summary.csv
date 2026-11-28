@@ -1,0 +1,6 @@
+segment,customers,revenue,avg_recency_days,avg_orders,avg_revenue_per_customer,customer_share_pct,revenue_share_pct
+Champions,273,502251.47,30.8,11.6,1839.75,42.0,72.05
+Occasional,75,98701.0,131.9,8.51,1316.01,11.54,14.16
+At risk,93,57321.87,344.0,4.9,616.36,14.31,8.22
+Loyal,62,25249.79,40.0,3.48,407.25,9.54,3.62
+One-time,147,13591.79,399.7,1.0,92.46,22.62,1.95

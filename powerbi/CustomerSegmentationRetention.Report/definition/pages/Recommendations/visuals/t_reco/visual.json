@@ -1,0 +1,117 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "t_reco",
+  "position": {
+    "x": 20,
+    "y": 80,
+    "z": 200,
+    "height": 560,
+    "width": 1240,
+    "tabOrder": 200
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Key findings and recommendations",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "15pt",
+                      "color": "#16394A",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "1. Champions are 42.0% of customers but 72.0% of revenue. Protect them with early access and loyalty rewards.",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "10.5pt",
+                      "color": "#2C3E50",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "2. 93 at-risk customers (2+ orders, silent for 180+ days) hold $57,322 of past revenue. Start win-back offers with the highest-value ones (see the win-back list).",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "10.5pt",
+                      "color": "#2C3E50",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "3. 147 customers ordered only once. The backtest shows only 43% of one-time customers order again the next year - improve second-purchase onboarding.",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "10.5pt",
+                      "color": "#2C3E50",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "4. Yearly retention 2024 to 2025 is 71.9% and the repeat purchase rate is 77.4%. About 35% of a cohort orders again in month 1, then retention levels off near 25% - the first 90 days are the key window.",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "10.5pt",
+                      "color": "#2C3E50",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "5. Estimated 3-year forward value per customer is highest for Champions ($3,765) versus $77 for At risk - spend retention budget where the survival probability is still high.",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "10.5pt",
+                      "color": "#2C3E50",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Limits: synthetic data; CLV is revenue based with documented assumptions; some backtest groups are small (At risk: 13 customers), so treat CLV as a ranking aid.",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "10pt",
+                      "color": "#2C3E50",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

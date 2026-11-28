@@ -1,0 +1,16 @@
+relationship 12c2045a-8838-5ddc-a6e0-1e5204cf384a
+	fromColumn: Orders.order_date
+	toColumn: Calendar.Date
+
+relationship 9f7608ea-362f-5f88-a894-e4fceb8c6d8e
+	fromColumn: Orders.customer_id
+	toColumn: Customers.customer_id
+
+relationship 9bb8992e-6c7a-5585-9506-6d5ea724d953
+	fromColumn: Customers.segment
+	toColumn: Segments.segment
+
+relationship 61288ead-d20b-5c04-81e4-a41fe14a167d
+	isActive: false
+	fromColumn: Customers.first_order
+	toColumn: Calendar.Date

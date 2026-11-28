@@ -1,0 +1,117 @@
+/// One row per customer: RFM values and quintile scores from the MySQL view vw_customer_rfm (snapshot date 2026-01-01).
+table Customers
+	lineageTag: f6960c3f-5997-5229-b6c8-680660ad4f56
+
+	column customer_id
+		dataType: string
+		lineageTag: da590b2e-2202-55dc-94c3-3c03a9a8691f
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: dcc1be75-10be-51af-bb59-6d51c321a11f
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_order
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: fc5c4b46-386b-586a-8754-05f7bc070fc1
+		summarizeBy: none
+		sourceColumn: first_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_order
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 47b1b6c5-1465-5c71-89e4-efaef12ea355
+		summarizeBy: none
+		sourceColumn: last_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column recency_days
+		dataType: int64
+		formatString: #,0
+		lineageTag: cc6cc630-21ea-5202-96fd-9193ed73971d
+		summarizeBy: none
+		sourceColumn: recency_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column frequency
+		dataType: int64
+		formatString: #,0
+		lineageTag: 77b5cac4-0d6f-5268-84bb-0cc7b40756ed
+		summarizeBy: none
+		sourceColumn: frequency
+
+		annotation SummarizationSetBy = Automatic
+
+	column monetary
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 7354d753-da74-5ffa-8931-7293d0232272
+		summarizeBy: none
+		sourceColumn: monetary
+
+		annotation SummarizationSetBy = Automatic
+
+	column r_score
+		dataType: int64
+		formatString: 0
+		lineageTag: f2d9548b-1db5-55a8-8220-18140ebc7466
+		summarizeBy: none
+		sourceColumn: r_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column f_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 00600c41-0170-5f39-b985-254e28535c33
+		summarizeBy: none
+		sourceColumn: f_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column m_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 452ba937-b39d-5d0f-ad3b-fcafae03b035
+		summarizeBy: none
+		sourceColumn: m_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column rfm_code
+		dataType: string
+		lineageTag: fe6079ee-31ab-5ea7-9e50-c4cb6075c17d
+		summarizeBy: none
+		sourceColumn: rfm_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment
+		dataType: string
+		lineageTag: 69f16bcc-78c6-5353-b7b4-166c9a65d8dc
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Customers = m
+		mode: import
+		source =
+				let
+				    Source = Src_Customers,
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

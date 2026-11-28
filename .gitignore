@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+# Excel temp files
+~$*.xlsx
+# Power BI local state (never commit)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.pbix.bak

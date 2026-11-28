@@ -1,0 +1,178 @@
+table Orders
+	lineageTag: a4719884-769f-59e8-a1eb-f22887ecb497
+
+	/// Sum of order value (USD).
+	measure Revenue = SUM(Orders[order_value])
+		formatString: \$#,0
+		displayFolder: 1 Core KPIs
+		lineageTag: 8feb95be-f34f-5195-aae3-ad67e0242ac5
+
+	measure 'Order Count' = COUNTROWS(Orders)
+		formatString: #,0
+		displayFolder: 1 Core KPIs
+		lineageTag: efbadbcc-717e-531e-bfa1-c9c9a37de870
+
+	/// Customers with at least one order in the current selection.
+	measure 'Active Customers' = DISTINCTCOUNT(Orders[customer_id])
+		formatString: #,0
+		displayFolder: 1 Core KPIs
+		lineageTag: 839c7e6b-485c-5664-90f3-9b4c2feae0bc
+
+	measure 'Avg Order Value' = DIVIDE([Revenue], [Order Count])
+		formatString: \$#,0.00
+		displayFolder: 1 Core KPIs
+		lineageTag: 0e9b3d1d-60e2-5fc7-9132-adb61882040d
+
+	measure 'Orders per Customer' = DIVIDE([Order Count], [Active Customers])
+		formatString: #,0.00
+		displayFolder: 1 Core KPIs
+		lineageTag: 6b3ca435-03be-58f5-b138-aed1c02bc360
+
+	/// Customers with 2+ orders in the current selection.
+	measure 'Repeat Customers' = COUNTROWS(FILTER(VALUES(Orders[customer_id]), CALCULATE(COUNTROWS(Orders)) >= 2))
+		formatString: #,0
+		displayFolder: 2 Retention
+		lineageTag: 1033497c-0d1f-5c03-8795-92a49658ba9b
+
+	measure 'Repeat Purchase Rate' = DIVIDE([Repeat Customers], [Active Customers])
+		formatString: 0.00%
+		displayFolder: 2 Retention
+		lineageTag: 067c0b2c-dd65-5e5b-a1f8-acdd0c25e94f
+
+	/// Customers whose first order falls in the selected period (uses the inactive Customers[first_order] -> Calendar relationship).
+	measure 'New Customers' = CALCULATE(COUNTROWS(Customers), USERELATIONSHIP(Customers[first_order], Calendar[Date]))
+		formatString: #,0
+		displayFolder: 2 Retention
+		lineageTag: 2280380b-d689-5873-9339-2515f7f10fbe
+
+	measure 'Returning Customers' = [Active Customers] - [New Customers]
+		formatString: #,0
+		displayFolder: 2 Retention
+		lineageTag: 7c49ecd8-805d-5adc-9c9f-e871fdd0234c
+
+	/// Share of customers who ordered in 2024 and again in 2025. Ignores the date slicer on purpose.
+	measure 'Yearly Retention 2024 to 2025' =
+			VAR C24 = CALCULATETABLE(VALUES(Orders[customer_id]), ALL(Calendar), Calendar[Year] = 2024)
+			VAR C25 = CALCULATETABLE(VALUES(Orders[customer_id]), ALL(Calendar), Calendar[Year] = 2025)
+			RETURN DIVIDE(COUNTROWS(INTERSECT(C24, C25)), COUNTROWS(C24))
+		formatString: 0.00%
+		displayFolder: 2 Retention
+		lineageTag: f3e29bcb-c9c6-5c39-b668-afc34c72dc89
+
+	/// Sum of (last - first order date) / (orders - customers): the gaps between orders add up to last minus first, so this is the mean gap. Valid for the full period (no date slicer).
+	measure 'Avg Days Between Orders' = DIVIDE(SUMX(VALUES(Customers[customer_id]), CALCULATE(MAX(Customers[last_order]) - MAX(Customers[first_order]))), [Order Count] - [Active Customers])
+		formatString: 0.0
+		displayFolder: 2 Retention
+		lineageTag: 75d54072-7d70-512f-b574-aae216cdfea8
+
+	measure 'Customers in Selection' = COUNTROWS(Customers)
+		formatString: #,0
+		displayFolder: 3 Segments
+		lineageTag: 676c7708-765f-53e1-870d-5ef718b23840
+
+	measure 'Customer Share %' = DIVIDE(COUNTROWS(Customers), CALCULATE(COUNTROWS(Customers), ALLSELECTED(Segments)))
+		formatString: 0.00%
+		displayFolder: 3 Segments
+		lineageTag: df103368-9d3d-55aa-ba5d-3c7cc9d59769
+
+	measure 'Revenue Share %' = DIVIDE([Revenue], CALCULATE([Revenue], ALLSELECTED(Segments)))
+		formatString: 0.00%
+		displayFolder: 3 Segments
+		lineageTag: 64079daa-ed20-50c7-86ec-da67f13ff3de
+
+	measure 'Champions Revenue Share' = DIVIDE(CALCULATE([Revenue], Segments[segment] = "Champions"), CALCULATE([Revenue], ALL(Segments)))
+		formatString: 0.00%
+		displayFolder: 3 Segments
+		lineageTag: 71b66e58-902c-5bb1-a606-c7d4fe906ff7
+
+	/// Customers with 2+ orders and no order for 180+ days.
+	measure 'At-risk Customers' = CALCULATE(COUNTROWS(Customers), Customers[segment] = "At risk")
+		formatString: #,0
+		displayFolder: 3 Segments
+		lineageTag: 5f7f0f45-40fa-5a60-b4a8-bf44cc66fa6d
+
+	measure 'Avg Recency (days)' = AVERAGE(Customers[recency_days])
+		formatString: 0.0
+		displayFolder: 4 RFM
+		lineageTag: 2ef32ab0-8891-5126-bdbe-b9222d223ecf
+
+	measure 'Avg Frequency (orders)' = AVERAGE(Customers[frequency])
+		formatString: #,0.00
+		displayFolder: 4 RFM
+		lineageTag: cae19b43-ae67-5380-8052-dcf47584b848
+
+	/// Average lifetime revenue per customer.
+	measure 'Avg Monetary' = AVERAGE(Customers[monetary])
+		formatString: \$#,0.00
+		displayFolder: 4 RFM
+		lineageTag: 752f0cf7-9f1f-5067-a82e-ee4c41feda99
+
+	/// Segment customers x estimated 3-year forward CLV per customer. Revenue based, undiscounted, no margin; see documentation/METHODOLOGY.md.
+	measure 'Est 3-Yr CLV Total' = SUMX(VALUES(Segments[segment]), CALCULATE(COUNTROWS(Customers)) * MAX(Segments[est_3yr_future_clv]))
+		formatString: \$#,0
+		displayFolder: 5 CLV
+		lineageTag: 1b8eeb81-f8af-598f-a047-38290f5135c1
+
+	measure 'Est 3-Yr CLV per Customer' = DIVIDE([Est 3-Yr CLV Total], COUNTROWS(Customers))
+		formatString: \$#,0.00
+		displayFolder: 5 CLV
+		lineageTag: 9b1898f0-dde1-5cb0-acd8-9425670d7842
+
+	/// Backtest: share of the segment (as of 2025-01-01) that ordered again in 2025.
+	measure 'Segment Survival Probability' = AVERAGE(Segments[survival_probability])
+		formatString: 0.00%
+		displayFolder: 5 CLV
+		lineageTag: 840c2c77-5bbc-5d5b-8822-730b18e644e6
+
+	column order_id
+		dataType: string
+		lineageTag: 222c2a04-ee15-5d53-a142-6a28336f219c
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: c7aec35d-d595-5e15-aec6-22a22d86ba41
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 76f261dc-2e7d-5d17-86e1-cab355a31368
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		isHidden
+		lineageTag: 57d0ada8-09d7-544f-ae9d-917918058a3c
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_value
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: beb511c1-9803-5b5c-9ccf-41e376451f32
+		summarizeBy: none
+		sourceColumn: order_value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Orders = m
+		mode: import
+		source =
+				let
+				    Source = Src_Orders,
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

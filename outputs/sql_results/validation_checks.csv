@@ -1,0 +1,9 @@
+check_name,failed_rows
+row_count_is_4623,0
+duplicate_order_id,0
+customer_count_is_650,0
+month_not_matching_date,0
+customers_with_multiple_regions,0
+non_positive_order_value,0
+dates_outside_2024_2025,0
+customers_missing_from_rfm_view,0

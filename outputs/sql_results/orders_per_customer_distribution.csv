@@ -1,0 +1,5 @@
+order_band,customers,customer_share_pct
+1 order,147,22.62
+2-3 orders,80,12.31
+4-6 orders,152,23.38
+7+ orders,271,41.69
